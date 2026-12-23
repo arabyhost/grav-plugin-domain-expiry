@@ -9,7 +9,7 @@ mails() { cat mails.txt 2>/dev/null | grep -c '^=====$'; }
 
 rm -rf mails.txt days-* user/data/domain-expiry
 python3 "$here/fake.py" & fake=$!
-trap 'kill $fake' EXIT
+trap 'kill $fake 2> /dev/null' EXIT
 sleep 1
 
 config() { printf '%s\n' "enabled: true" "$@" > user/config/plugins/domain-expiry.yaml; bin/grav clearcache -q > /dev/null 2>&1; }
@@ -27,7 +27,7 @@ config 'addresses: []'
 bin/plugin domain-expiry check > out.txt 2>&1; code=$?
 ok 'no address: says so' "grep -q 'no address to watch' out.txt && [ $code = 2 ]"
 
-config 'addresses: [https://docs.github.com/en, www.python.org, nodate.com, no-such-name-here.com, 127.0.0.1, localhost, "<b>x</b>"]' 'days: [30, 14, 7, 3, 1]' 'certificate_days: [1]'
+config 'addresses: [https://docs.github.com/en, www.python.org, www.nodate.com, www.bbc.co.uk, no-such-name-here.com, 127.0.0.1, localhost, "<b>x</b>"]' 'days: [30, 14, 7, 3, 1]' 'certificate_days: [1]'
 bin/plugin domain-expiry check --fail-under=10 > out.txt 2>&1; code=$?
 cat out.txt
 ok 'the closest is first, by its domain' "grep -A9 'Address' out.txt | grep -m1 github | grep -q 'docs.github.com *github.com .*(5 days).*days)'"
@@ -35,7 +35,8 @@ ok 'exit code 1 under the limit' "[ $code = 1 ]"
 bin/plugin domain-expiry check --fail-under=2 > /dev/null 2>&1
 ok 'exit code 0 above it' "[ $? = 0 ]"
 ok 'far date' "grep 'www.python.org *python.org' out.txt | grep -q '(200 days)'"
-ok 'a private date' "grep '^ *nodate.com' out.txt | grep -q unpublished"
+ok 'a private date' "grep '^ *www.nodate.com *nodate.com' out.txt | grep -q unpublished"
+ok 'a name under co.uk' "grep 'www.bbc.co.uk *bbc.co.uk' out.txt | grep -q '(90 days)'"
 ok 'an unknown name' "grep 'no-such-name-here.com' out.txt | grep -q 'unknown *none'"
 ok 'no address without a domain' "! grep -qE '127.0.0.1|localhost|<b>' out.txt"
 

@@ -1,14 +1,14 @@
 """A registry and a mail server for the tests. Every email received is added to mails.txt."""
 import http.server, json, socketserver, sys, threading, time
 
-DAYS = {'github.com': 5, 'python.org': 200}
+DAYS = {'github.com': 5, 'python.org': 200, 'bbc.co.uk': 90}
 
 
 class Registry(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
         name = self.path.rsplit('/', 1)[-1]
         if self.path == '/dns.json':
-            code, body = 200, {'services': [[['com', 'org'], ['http://127.0.0.1:8099/']], [['down'], ['http://127.0.0.1:1/']]]}
+            code, body = 200, {'services': [[['com', 'org', 'uk'], ['http://127.0.0.1:8099/']], [['down'], ['http://127.0.0.1:1/']]]}
         elif name in DAYS:
             try:
                 left = int(open('days-' + name).read())
@@ -16,7 +16,7 @@ class Registry(http.server.BaseHTTPRequestHandler):
                 left = DAYS[name]
             when = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(time.time() + left * 86400 + 3600))
             code, body = 200, {'objectClassName': 'domain', 'events': [{'eventAction': 'registration', 'eventDate': '2007-10-09T18:20:50Z'}, {'eventAction': 'expiration', 'eventDate': when}]}
-        elif name == 'nodate.com':
+        elif name in ('nodate.com', 'co.uk'):
             code, body = 200, {'objectClassName': 'domain', 'events': []}
         else:
             code, body = 404, {'errorCode': 404}

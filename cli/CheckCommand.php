@@ -25,7 +25,8 @@ class CheckCommand extends ConsoleCommand
 
     protected function serve(): int
     {
-        $this->initializePlugins();
+        // The email is drawn with Twig, which needs the theme.
+        $this->initializeThemes();
         $io = $this->getIO();
         $watch = new Watch(Grav::instance());
         $watch->read(300, true);

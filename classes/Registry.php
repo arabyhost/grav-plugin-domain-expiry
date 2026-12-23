@@ -45,23 +45,27 @@ class Registry
             return self::nothing('unpublished');
         }
 
-        // shop.example.co.uk: first co.uk, which is nobody's domain, then example.co.uk.
+        $found = self::nothing('unknown');
+
+        // shop.example.co.uk: first co.uk, which is nobody's domain, then example.co.uk. Some registries answer for co.uk
+        // too, without a date, so an answer like that is only taken when no longer name has one.
         for ($take = 2; $take <= min(count($labels), 4); $take++) {
             $domain = implode('.', array_slice($labels, -$take));
             $answer = $this->get($server . 'domain/' . $domain);
 
             if ($answer['status'] === 200 && ($answer['body']['objectClassName'] ?? '') === 'domain') {
                 $expires = self::expiry($answer['body']);
+                $found = ['domain' => $domain, 'expires' => $expires, 'note' => $expires === null ? 'unpublished' : ''];
 
-                return ['domain' => $domain, 'expires' => $expires, 'note' => $expires === null ? 'unpublished' : ''];
-            }
-
-            if (!in_array($answer['status'], [200, 400, 404, 422], true)) {
+                if ($expires !== null) {
+                    return $found;
+                }
+            } elseif (!in_array($answer['status'], [200, 400, 404, 422], true)) {
                 return self::nothing('unreachable');
             }
         }
 
-        return self::nothing('unknown');
+        return $found;
     }
 
     private static function nothing($note)
