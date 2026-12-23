@@ -4,7 +4,7 @@ A site whose domain or SSL certificate has run out is offline, or behind a brows
 
 It works on Grav 1.7 (classic Admin) and Grav 2 (Admin2). There is nothing to register for and no key to enter.
 
-![The report in Grav 2](https://raw.githubusercontent.com/arabyhost/grav-plugin-domain-expiry/pictures/report-2.png)
+![The report under Tools > Reports: each address, its domain's date and its certificate's](https://raw.githubusercontent.com/arabyhost/grav-plugin-domain-expiry/main/.github/report.png)
 
 ## What it does
 
@@ -25,7 +25,7 @@ Or download the [latest release](https://github.com/arabyhost/grav-plugin-domain
 Then:
 
 1. Open **Tools > Reports** in the Admin. The first visit reads the dates of this site.
-2. For the emails, set up the [Email plugin](https://github.com/getgrav/grav-plugin-email) and [Grav's scheduler](https://learn.getgrav.org/advanced/scheduler). Run `bin/grav scheduler --run=domain-expiry` once to see that it works.
+2. For the emails, set up the [Email plugin](https://github.com/getgrav/grav-plugin-email) and [Grav's scheduler](https://learn.getgrav.org/2/advanced/scheduler). Run `bin/grav scheduler --run=domain-expiry` once to see that it works.
 
 ## Settings
 
