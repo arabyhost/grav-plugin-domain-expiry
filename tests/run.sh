@@ -80,7 +80,13 @@ echo '--- the real registries'
 unset DOMAIN_EXPIRY_REGISTRIES
 rm -rf user/data/domain-expiry
 config 'addresses: [arabyhost.com, getgrav.org, bbc.co.uk, expired.badssl.com]'
-bin/plugin domain-expiry check 2>&1 | tee out.txt
+# Other people's servers: one that does not answer is asked again.
+for try in 1 2 3; do
+  bin/plugin domain-expiry check > out.txt 2>&1
+  grep -qE 'none|unreachable' out.txt || break
+  sleep 5
+done
+cat out.txt
 ok 'real dates' "[ $(grep -cE '^ *(arabyhost.com|getgrav.org|bbc.co.uk) .*20[23][0-9]-.*20[23][0-9]-' out.txt) = 3 ]"
 ok 'an expired certificate is read' "grep expired.badssl.com out.txt | grep -q '(-[0-9]* days)'"
 exit $bad
