@@ -57,7 +57,13 @@ bin/plugin domain-expiry check --mail > out.txt 2>&1
 ok 'the next stage is' "[ $(mails) = 2 ] && grep -q 'Email sent about github.com' out.txt"
 echo -1 > days-github.com
 bin/plugin domain-expiry check --mail > /dev/null 2>&1
-ok 'so is the end' "[ $(mails) = 3 ] && tail -40 mails.txt | grep -q 'has'"
+python3 - <<'P' > mail.txt
+import email, email.policy
+m = email.message_from_string(open('mails.txt', encoding='utf-8').read().split('\n=====\n')[-2], policy=email.policy.default)
+print('Subject:', m['subject'])
+P
+cat mail.txt
+ok 'so is the end' "[ $(mails) = 3 ] && grep -q 'github.com has expired' mail.txt"
 echo 365 > days-github.com
 bin/plugin domain-expiry check --mail > /dev/null 2>&1
 echo 6 > days-github.com
