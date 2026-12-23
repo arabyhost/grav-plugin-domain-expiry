@@ -1,0 +1,68 @@
+name: Tests
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['7.3', '8.5']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '${{ matrix.php }}', coverage: none }
+      - run: find . -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: What GPM installs has no test files in it
+        run: |
+          git archive --format=tar HEAD | tar -t > /tmp/archive.txt
+          ! grep -E '^(tests/|\.github/|\.git)' /tmp/archive.txt
+          grep -qx blueprints.yaml /tmp/archive.txt && grep -qx domain-expiry.php /tmp/archive.txt
+
+  grav:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { grav: 1.7.53.12, php: '7.4', major: 1 }
+          - { grav: 1.7.53.12, php: '8.3', major: 1 }
+          - { grav: 2.2.48, php: '8.3', major: 2 }
+          - { grav: 2.2.48, php: '8.5', major: 2 }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: plugin }
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '${{ matrix.php }}', coverage: none, extensions: 'gd, intl, zip, curl, mbstring, openssl' }
+      - name: Install Grav with its admin
+        run: |
+          curl -sSL -o grav.zip https://github.com/getgrav/grav/releases/download/${{ matrix.grav }}/grav-admin-v${{ matrix.grav }}.zip
+          unzip -q grav.zip
+          mkdir grav-admin/user/plugins/domain-expiry
+          git -C plugin archive HEAD | tar -x -C grav-admin/user/plugins/domain-expiry
+          cp -r plugin/tests grav-admin/user/plugins/domain-expiry/
+          cd grav-admin
+          bin/gpm version grav admin admin2 email || true
+          bin/plugin login new-user -u owner -p Gr4v-Test-Only -e owner@example.org -P b -N Owner -t Owner -s enabled --no-interaction
+      - name: Command, scheduler and email
+        working-directory: grav-admin
+        run: bash user/plugins/domain-expiry/tests/run.sh
+      - name: Admin
+        working-directory: grav-admin
+        run: |
+          pip install -q playwright && playwright install --with-deps chromium > /dev/null
+          rm -rf user/data/domain-expiry days-*
+          printf 'enabled: true\naddresses: [docs.github.com, www.python.org, nodate.com]\n' > user/config/plugins/domain-expiry.yaml
+          bin/grav clearcache -q > /dev/null || true
+          mkdir -p ../pictures
+          export DOMAIN_EXPIRY_REGISTRIES=http://127.0.0.1:8099/dns.json
+          python3 user/plugins/domain-expiry/tests/fake.py & 
+          PHP_CLI_SERVER_WORKERS=4 php -S 127.0.0.1:8000 system/router.php > /tmp/web.log 2>&1 &
+          sleep 2
+          python3 user/plugins/domain-expiry/tests/admin.py http://127.0.0.1:8000 ../pictures ${{ matrix.major }} || { tail -30 /tmp/web.log; tail -20 logs/grav.log; exit 1; }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'pictures-${{ matrix.grav }}-${{ matrix.php }}', path: pictures }

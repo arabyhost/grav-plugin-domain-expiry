@@ -1,0 +1,7 @@
+enabled: true
+addresses: []
+days: [30, 14, 7, 3, 1]
+certificate_days: [7, 3, 1]
+to: ''
+scheduler: true
+scheduler_at: '15 6 * * *'

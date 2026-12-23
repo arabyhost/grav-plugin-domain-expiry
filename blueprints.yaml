@@ -1,0 +1,74 @@
+name: Domain Expiry
+slug: domain-expiry
+type: plugin
+version: 1.0.0
+description: Shows when your domain and your SSL certificate run out, and emails you before they do. It asks the domain's own registry. No account and no key.
+icon: calendar-check-o
+author:
+  name: ArabyHost
+  email: support@arabyhost.com
+  url: https://arabyhost.com/en/
+homepage: https://arabyhost.com/en/guides/domain-expiry-monitoring/
+docs: https://github.com/arabyhost/grav-plugin-domain-expiry/blob/main/README.md
+bugs: https://github.com/arabyhost/grav-plugin-domain-expiry/issues
+keywords: domain, expiry, ssl, certificate, rdap, whois, monitoring, renewal, scheduler
+license: MIT
+compatibility:
+  grav: ['1.7', '2.0']
+dependencies:
+  - { name: grav, version: '>=1.7.41' }
+
+form:
+  validation: strict
+  fields:
+    enabled:
+      type: toggle
+      label: PLUGIN_ADMIN.PLUGIN_STATUS
+      highlight: 1
+      default: 1
+      options:
+        1: PLUGIN_ADMIN.ENABLED
+        0: PLUGIN_ADMIN.DISABLED
+      validate:
+        type: bool
+    addresses:
+      type: array
+      value_only: true
+      label: PLUGIN_DOMAIN_EXPIRY.SET_ADDRESSES
+      help: PLUGIN_DOMAIN_EXPIRY.SET_ADDRESSES_HELP
+      placeholder_value: example.com
+    days:
+      type: array
+      value_only: true
+      label: PLUGIN_DOMAIN_EXPIRY.SET_DAYS
+      help: PLUGIN_DOMAIN_EXPIRY.SET_DAYS_HELP
+      placeholder_value: '30'
+    certificate_days:
+      type: array
+      value_only: true
+      label: PLUGIN_DOMAIN_EXPIRY.SET_CERTIFICATE_DAYS
+      help: PLUGIN_DOMAIN_EXPIRY.SET_CERTIFICATE_DAYS_HELP
+      placeholder_value: '7'
+    to:
+      type: email
+      label: PLUGIN_DOMAIN_EXPIRY.SET_TO
+      help: PLUGIN_DOMAIN_EXPIRY.SET_TO_HELP
+      placeholder: you@example.com
+      validate:
+        type: email
+    scheduler:
+      type: toggle
+      label: PLUGIN_DOMAIN_EXPIRY.SET_SCHEDULER
+      help: PLUGIN_DOMAIN_EXPIRY.SET_SCHEDULER_HELP
+      highlight: 1
+      default: 1
+      options:
+        1: PLUGIN_ADMIN.ENABLED
+        0: PLUGIN_ADMIN.DISABLED
+      validate:
+        type: bool
+    scheduler_at:
+      type: cron
+      label: PLUGIN_DOMAIN_EXPIRY.SET_AT
+      help: PLUGIN_DOMAIN_EXPIRY.SET_AT_HELP
+      default: '15 6 * * *'

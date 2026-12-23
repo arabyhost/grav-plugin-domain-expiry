@@ -1,0 +1,108 @@
+en:
+  PLUGIN_DOMAIN_EXPIRY:
+    TITLE: Domain and SSL expiry
+    ADDRESS: Address
+    DOMAIN: Domain
+    CERTIFICATE: SSL certificate
+    TODAY: today
+    IN_DAYS: 'days left: %s'
+    DAYS_AGO: 'days since: %s'
+    NOTE_WAITING: not read yet
+    NOTE_UNPUBLISHED: the registry does not publish the date
+    NOTE_UNKNOWN: no such domain
+    NOTE_UNREACHABLE: the registry did not answer
+    NOTE_NONE: no certificate could be read
+    NOTHING: There is no address to watch. Write one in the plugin's settings.
+    NO_DATES: No date could be read yet.
+    ALL_FAR: 'Nothing is about to expire. The closest is: %s %s, %s.'
+    CLOSE: 'Look at this one: %s %s, %s.'
+    MAIL_INTRO: 'These dates are close:'
+    MAIL_ADVICE: Renew a domain at the company you bought it from. A certificate is renewed by your web host, or by the program that issued it.
+    MAIL_DOMAIN: 'The domain %s expires soon, %s (%s)'
+    MAIL_DOMAIN_OVER: 'The domain %s has expired, %s (%s)'
+    MAIL_CERTIFICATE: 'The SSL certificate of %s expires soon, %s (%s)'
+    MAIL_CERTIFICATE_OVER: 'The SSL certificate of %s has expired, %s (%s)'
+    SET_ADDRESSES: Addresses to watch
+    SET_ADDRESSES_HELP: One address in each row, such as example.com or shop.example.com. Leave it empty to watch this site.
+    SET_DAYS: Email before a domain expires
+    SET_DAYS_HELP: How many days before the date. One number in each row.
+    SET_CERTIFICATE_DAYS: Email before a certificate expires
+    SET_CERTIFICATE_DAYS_HELP: How many days before the date. Most certificates renew by themselves about a month before, so a larger number here would worry you for nothing.
+    SET_TO: Send it to
+    SET_TO_HELP: Leave it empty to use the address in the Email plugin.
+    SET_SCHEDULER: Check every day
+    SET_SCHEDULER_HELP: Needs Grav's scheduler (Tools > Scheduler). Without it the dates are read when you open Tools > Reports, and no email is sent.
+    SET_AT: At what time
+    SET_AT_HELP: In cron format. 15 6 * * * is a quarter past six every morning.
+ar:
+  PLUGIN_DOMAIN_EXPIRY:
+    TITLE: انتهاء الدومين وشهادة SSL
+    ADDRESS: العنوان
+    DOMAIN: الدومين
+    CERTIFICATE: شهادة SSL
+    TODAY: اليوم
+    IN_DAYS: 'الأيام الباقية: %s'
+    DAYS_AGO: 'الأيام التي مرت: %s'
+    NOTE_WAITING: لم يُقرأ بعد
+    NOTE_UNPUBLISHED: السجل لا ينشر هذا التاريخ
+    NOTE_UNKNOWN: لا يوجد دومين بهذا الاسم
+    NOTE_UNREACHABLE: السجل لم يرد
+    NOTE_NONE: تعذرت قراءة الشهادة
+    NOTHING: لا يوجد عنوان للمتابعة. اكتب عنوانًا في إعدادات الإضافة.
+    NO_DATES: لم يُقرأ أي تاريخ بعد.
+    ALL_FAR: 'لا شيء على وشك الانتهاء. الأقرب: %s %s، %s.'
+    CLOSE: 'راجع هذا: %s %s، %s.'
+    MAIL_INTRO: 'هذه التواريخ قريبة:'
+    MAIL_ADVICE: جدّد الدومين لدى الشركة التي اشتريته منها. أما الشهادة فتجددها شركة الاستضافة أو البرنامج الذي أصدرها.
+    MAIL_DOMAIN: 'الدومين %s ينتهي قريبًا، %s (%s)'
+    MAIL_DOMAIN_OVER: 'الدومين %s انتهى، %s (%s)'
+    MAIL_CERTIFICATE: 'شهادة SSL لعنوان %s تنتهي قريبًا، %s (%s)'
+    MAIL_CERTIFICATE_OVER: 'شهادة SSL لعنوان %s انتهت، %s (%s)'
+    SET_ADDRESSES: العناوين التي تتابعها
+    SET_ADDRESSES_HELP: عنوان في كل صف، مثل example.com أو shop.example.com. اتركه فارغًا لمتابعة هذا الموقع.
+    SET_DAYS: أرسل بريدًا قبل انتهاء الدومين
+    SET_DAYS_HELP: عدد الأيام قبل التاريخ. رقم في كل صف.
+    SET_CERTIFICATE_DAYS: أرسل بريدًا قبل انتهاء الشهادة
+    SET_CERTIFICATE_DAYS_HELP: عدد الأيام قبل التاريخ. معظم الشهادات تتجدد وحدها قبل النهاية بنحو شهر، فالرقم الأكبر هنا يقلقك بلا سبب.
+    SET_TO: أرسله إلى
+    SET_TO_HELP: اتركه فارغًا لاستخدام العنوان الموجود في إضافة Email.
+    SET_SCHEDULER: الفحص كل يوم
+    SET_SCHEDULER_HELP: يحتاج إلى مجدول Grav (الأدوات ثم Scheduler). بدونه تُقرأ التواريخ عند فتح التقارير فقط ولا يُرسل بريد.
+    SET_AT: في أي وقت
+    SET_AT_HELP: بصيغة cron. القيمة 15 6 * * * تعني السادسة والربع كل صباح.
+fr:
+  PLUGIN_DOMAIN_EXPIRY:
+    TITLE: Expiration du domaine et du certificat SSL
+    ADDRESS: Adresse
+    DOMAIN: Domaine
+    CERTIFICATE: Certificat SSL
+    TODAY: aujourd'hui
+    IN_DAYS: 'jours restants : %s'
+    DAYS_AGO: 'jours écoulés : %s'
+    NOTE_WAITING: pas encore lu
+    NOTE_UNPUBLISHED: le registre ne publie pas cette date
+    NOTE_UNKNOWN: ce domaine n'existe pas
+    NOTE_UNREACHABLE: le registre n'a pas répondu
+    NOTE_NONE: aucun certificat n'a pu être lu
+    NOTHING: Aucune adresse à surveiller. Écrivez-en une dans les réglages de l'extension.
+    NO_DATES: Aucune date n'a encore pu être lue.
+    ALL_FAR: "Rien n'expire bientôt. Le plus proche : %s %s, %s."
+    CLOSE: 'À vérifier : %s %s, %s.'
+    MAIL_INTRO: 'Ces dates approchent :'
+    MAIL_ADVICE: Renouvelez un domaine chez la société où vous l'avez acheté. Un certificat est renouvelé par votre hébergeur ou par le programme qui l'a émis.
+    MAIL_DOMAIN: 'Le domaine %s expire bientôt, %s (%s)'
+    MAIL_DOMAIN_OVER: 'Le domaine %s a expiré, %s (%s)'
+    MAIL_CERTIFICATE: 'Le certificat SSL de %s expire bientôt, %s (%s)'
+    MAIL_CERTIFICATE_OVER: 'Le certificat SSL de %s a expiré, %s (%s)'
+    SET_ADDRESSES: Adresses à surveiller
+    SET_ADDRESSES_HELP: Une adresse par ligne, comme example.com ou shop.example.com. Laissez vide pour surveiller ce site.
+    SET_DAYS: E-mail avant l'expiration d'un domaine
+    SET_DAYS_HELP: Le nombre de jours avant la date. Un nombre par ligne.
+    SET_CERTIFICATE_DAYS: E-mail avant l'expiration d'un certificat
+    SET_CERTIFICATE_DAYS_HELP: Le nombre de jours avant la date. La plupart des certificats se renouvellent seuls un mois avant, un nombre plus grand vous inquiéterait pour rien.
+    SET_TO: L'envoyer à
+    SET_TO_HELP: Laissez vide pour utiliser l'adresse de l'extension Email.
+    SET_SCHEDULER: Vérifier chaque jour
+    SET_SCHEDULER_HELP: Demande le planificateur de Grav (Outils > Planificateur). Sans lui, les dates sont lues à l'ouverture des rapports et aucun e-mail n'est envoyé.
+    SET_AT: À quelle heure
+    SET_AT_HELP: Au format cron. 15 6 * * * correspond à 6 h 15 chaque matin.
